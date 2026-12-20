@@ -108,35 +108,35 @@ const STEPS = [
     icon: "book",
     title: "Théorie",
     meta: "3 semaines · 114 h",
-    text: "Cours au centre E.S.AERO, entraînements intensifs aux QCM et examens blancs.",
+    text: "Cours au centre E.S.AERO, QCM intensifs et examens blancs.",
   },
   {
     num: "02",
-    icon: "check",
-    title: "Examens du CSS (théorique)",
-    meta: "QCM 1 h 30",
-    text: "1 h de sécurité et 30 min de premiers secours. La session pratique démarre après réception des résultats communiqués par la DACM.",
-  },
-  {
-    num: "03",
     icon: "life",
     title: "Pratique",
     meta: "7 jours · 49 h",
-    text: "Feux et fumées, survie aquatique en piscine, évacuation et équipements sur le simulateur cabine de l’école.",
+    text: "Feux et fumées, survie aquatique en piscine, évacuation sur simulateur (selon les créneaux de la DACM).",
+  },
+  {
+    num: "03",
+    icon: "check",
+    title: "Examens",
+    meta: "Examen national du CSS",
+    text: "Passage des examens du CSS (QCM de 1 h 30 : 1 h sécurité et 30 min premiers secours).",
   },
   {
     num: "04",
     icon: "award",
     title: "Obtention du CSS",
-    meta: "Certificat national",
-    text: "Le certificat de sécurité et sauvetage, exigé pour postuler en compagnie aérienne (dont Air Algérie).",
+    meta: "Certificat de sécurité et sauvetage",
+    text: "Le certificat de sécurité et sauvetage, exigé pour postuler chez Air Algérie.",
   },
   {
     num: "05",
     icon: "plane",
     title: "Vol réel",
     meta: "60 h en compagnie aérienne partenaire",
-    text: "Appliquer son apprentissage en conditions réelles, valider ses acquis et confirmer son choix professionnel.",
+    text: "Pour appliquer, valider ses acquis et confirmer son choix.",
   },
 ] as const;
 
@@ -148,7 +148,7 @@ const CONDITIONS = [
   {
     icon: "phone",
     label: "Autres critères",
-    value: "Appelez-nous pour vérifier l’éligibilité de votre enfant",
+    value: "Appelez-nous pour vérifier l’éligibilité",
   },
 ] as const;
 
@@ -820,7 +820,7 @@ export default function ParentsPage() {
                   className="btn btn--ghost"
                   data-cta="parents_maps_link"
                 >
-                  Itinéraire Google Maps
+                  Itinéraire
                   <span aria-hidden="true" className="btn__arrow">→</span>
                 </a>
               </div>
