@@ -351,7 +351,7 @@ export default function ParentsPage() {
               </p>
 
               <h1 className="p-hero__title">
-                Un métier prestigieux, un avenir solide, <em>ouvert sur l’international.</em>
+                Un métier prestigieux, un avenir solide, et des voyages <em>plein la vie.</em>
               </h1>
 
               <p className="p-hero__sub">
