@@ -23,7 +23,15 @@ function validate(data: { fullName: string; phone: string; email: string }): Fie
   return errors;
 }
 
-export default function CallbackForm() {
+export default function CallbackForm({
+  submitLabel = "Je veux être rappelé(e)",
+  ctaId = "cta_final_form",
+  campaignId = SITE_CONFIG.campaignId,
+}: {
+  submitLabel?: string;
+  ctaId?: string;
+  campaignId?: string;
+} = {}) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [feedback, setFeedback] = useState("");
@@ -60,7 +68,7 @@ export default function CallbackForm() {
         body: JSON.stringify({
           ...payload,
           utm: captureAndGetUtmParams(),
-          campaign: SITE_CONFIG.campaignId,
+          campaign: campaignId,
         }),
       });
       const result: { success?: boolean; message?: string; errors?: FieldErrors } = await res
@@ -68,7 +76,7 @@ export default function CallbackForm() {
         .catch(() => ({}));
 
       if (res.ok && result.success) {
-        trackLead("cta_final_form");
+        trackLead(ctaId);
         setStatus("success");
         setFeedback(result.message || "Merci ! Un conseiller vous rappelle dès que possible.");
         form.reset();
@@ -174,10 +182,10 @@ export default function CallbackForm() {
       <button
         type="submit"
         className="btn btn--primary btn--block"
-        data-cta="cta_final_form"
+        data-cta={ctaId}
         disabled={status === "sending"}
       >
-        {status === "sending" ? "Envoi en cours…" : "Je veux être rappelé(e)"}
+        {status === "sending" ? "Envoi en cours…" : submitLabel}
         <span aria-hidden="true" className="btn__arrow">→</span>
       </button>
 

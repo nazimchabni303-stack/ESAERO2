@@ -1,8 +1,16 @@
 export const SITE_CONFIG = {
   name: "E.S.AERO",
   fullName: "E.S.AERO – École Supérieure de l'Aéronautique",
+  officialMention: "Première école en Algérie de formation PNC - Personnel Navigant Commercial",
   formationName: "Formation PNC – Personnel Navigant Commercial",
   campaignId: process.env.NEXT_PUBLIC_CAMPAIGN_ID || "campagne_2",
+  /**
+   * Variables faciles à modifier (ex. chiffre fourni par Abdelkader : "500" -> "+500 stagiaires formés").
+   * Laisser vide pour afficher une formule factuelle sans chiffre non confirmé.
+   */
+  trainedStudentsCount: "",
+  googleMapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=Cit%C3%A9+AADL+Lot+155+Said+Hamdine+Bir+Mourad+Rais+Alger",
   phonePrimary: {
     display: "0560 780 461",
     international: "+213 560 780 461",

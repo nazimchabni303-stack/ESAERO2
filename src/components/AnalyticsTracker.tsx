@@ -76,7 +76,7 @@ export default function AnalyticsTracker() {
 
       if (href.startsWith("tel:")) {
         trackContact(ctaId, "phone");
-      } else if (ctaId !== "cta_final_form") {
+      } else if (!ctaId.endsWith("_form")) {
         trackPixelEvent("CTAClick", { cta_id: ctaId }, true);
       }
     };
